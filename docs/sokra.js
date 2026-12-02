@@ -122,7 +122,7 @@ window.SOKRA = (() => {
       <div class="n">${money(lo)}–${money(hi)} <small>could come off</small></div>
       <div class="sub">of ${money(tot)} total${pct && pct <= 80 ? ` — up to ${pct}%` : ""}. ${a.image_quality === "poor" ? "" : esc(a.summary || "")}</div>
       <div class="row">
-        ${a.due_date ? `<span class="pill">Due ${esc(a.due_date)}</span>` : ""}
+        ${a.due_date ? `<span class="pill">Due ${esc(String(a.due_date).replace(/^\s*due\s*:?\s*/i, ""))}</span>` : ""}
         ${a.in_collections ? `<span class="pill warn">In collections</span>` : ""}
         <span class="pill">${levers.length} lever${levers.length === 1 ? "" : "s"}</span>
         ${(a.errors_found || []).length ? `<span class="pill warn">${a.errors_found.length} error${a.errors_found.length === 1 ? "" : "s"} found</span>` : ""}
